@@ -70,7 +70,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 
 .fone { position: relative; width: min(340px, 78vw); aspect-ratio: 414 / 868; border-radius: 15% / 7.2%; background: #0E0C2B; padding: 2.9%; box-shadow: 0 60px 120px -30px rgba(10,8,60,.55), inset 0 0 0 2px #2c2a4a; will-change: transform; }
 .fone .tela { position: relative; width: 100%; height: 100%; border-radius: 12.5% / 5.9%; overflow: hidden; background: #F5F5FC; }
-.fone .tela img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: opacity .7s var(--ease), transform .9s var(--ease); }
+.fone .tela img, .fone .tela video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: opacity .7s var(--ease), transform .9s var(--ease); }
 .fone .ilha { position: absolute; left: 50%; top: 3.6%; width: 31%; height: 4.2%; transform: translateX(-50%); border-radius: 99px; background: #08071c; z-index: 2; }
 .selo { position: absolute; z-index: 3; display: inline-flex; align-items: center; gap: 10px; padding: 12px 18px; border-radius: 14px; background: #fff; color: var(--tinta); font: 600 15px/1.1 var(--texto); box-shadow: 0 18px 40px -14px rgba(10,8,60,.4); white-space: nowrap; }
 .selo b { font: 800 20px/1 var(--display); letter-spacing: -0.03em; }
@@ -138,9 +138,9 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .passos li .mini { display: none; }
 .como .lado-fone { position: sticky; top: calc(50vh - 330px); display: grid; place-items: center; }
 .como .fone { transition: transform .8s var(--ease); }
-.como .fone .tela img { opacity: 0; transform: scale(1.08); }
-.como .fone .tela img.ativa { opacity: 1; transform: scale(1); }
-.como .fone .tela img.saiu { opacity: 0; transform: scale(1.35); }
+.como .fone .tela img, .como .fone .tela video { opacity: 0; transform: scale(1.08); }
+.como .fone .tela img.ativa, .como .fone .tela video.ativa { opacity: 1; transform: scale(1); }
+.como .fone .tela img.saiu, .como .fone .tela video.saiu { opacity: 0; transform: scale(1.35); }
 .como .selo.a { left: -10%; top: 22%; } .como .selo.b { right: -8%; bottom: 20%; }
 
 .jogos .miolo { padding-block: clamp(80px, 10vw, 140px); }
@@ -179,6 +179,49 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .feito .recursos li { border-top-color: var(--linha); }
 .feito .recursos p { color: var(--cinza); }
 .feito .lado-fone { display: grid; place-items: center; }
+/* Monte um herói (heroi.js): o mesmo herói do app, com as mesmas opções */
+.montador { background: var(--nevoa); border-radius: 32px; padding: 28px 24px 26px; display: grid; justify-items: center; gap: 16px; }
+.montador-titulo { margin: 0; font: 700 22px/1.1 var(--display); letter-spacing: -0.02em; text-align: center; }
+.montador-titulo span { display: block; font: 500 14px/1.4 var(--texto); color: var(--cinza); letter-spacing: 0; margin-top: 4px; }
+.montador-heroi { width: min(250px, 62vw); aspect-ratio: 100 / 176; border: 0; background: radial-gradient(circle at 50% 58%, #DDF4FF 0 52%, transparent 53%); cursor: pointer; padding: 0; border-radius: 24px; }
+.montador-heroi svg { width: 100%; height: 100%; overflow: visible; }
+.montador-abas { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.montador-abas button { min-height: 44px; padding: 0 14px; border-radius: 14px; border: 2px solid var(--linha); border-bottom-width: 4px; background: #fff; font: 600 14px var(--texto); color: var(--tinta); cursor: pointer; }
+.montador-abas button[aria-selected="true"] { border-color: #1CB0F6; background: #DDF4FF; color: #0B3954; }
+.montador-opcoes { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; min-height: 120px; align-content: flex-start; }
+.montador .bolinha { width: 52px; height: 52px; border-radius: 50%; border: 3px solid transparent; background: none; padding: 3px; cursor: pointer; }
+.montador .bolinha span { display: block; width: 100%; height: 100%; border-radius: 50%; }
+.montador .bolinha.ativa { border-color: #1CB0F6; }
+.montador .cartinha { width: 92px; min-height: 104px; display: grid; justify-items: center; align-content: center; gap: 4px; border-radius: 16px; border: 2px solid var(--linha); border-bottom-width: 4px; background: #fff; padding: 6px; cursor: pointer; font: 600 12px var(--texto); color: var(--tinta); }
+.montador .cartinha svg { width: 62px; height: 62px; }
+.montador .cartinha.ativa { border-color: #1CB0F6; background: #DDF4FF; }
+.heroi .palpebras { transform-box: view-box; transform-origin: 50px 34px; transform: scaleY(0); animation: piscar 4.6s infinite; }
+.heroi .respira { transform-box: view-box; animation: respirar 2.8s ease-in-out infinite; }
+.heroi .capa, .heroi .rabo, .heroi .braco, .heroi .antebraco, .heroi .pula, .heroi .cabeca { transform-box: view-box; }
+.heroi .capa { animation: capa 3.2s ease-in-out infinite; }
+.heroi.mini * { animation: none !important; }
+.heroi.acena .bracoD { animation: levantar .35s cubic-bezier(.3,1.6,.5,1) forwards; }
+.heroi.acena .bracoD .antebraco { animation: abanar .44s ease-in-out .35s infinite alternate; }
+.heroi.acena .cabeca { animation: inclinar .4s ease-out forwards; }
+.heroi.comemora .pula { animation: pular 1s ease-in-out; }
+.heroi.comemora .bracoE { animation: vE .25s ease-out forwards; } .heroi.comemora .bracoE .antebraco { animation: aE .25s ease-out forwards; }
+.heroi.comemora .bracoD { animation: vD .25s ease-out forwards; } .heroi.comemora .bracoD .antebraco { animation: aD .25s ease-out forwards; }
+.heroi.comemora .sombra { transform-box: view-box; transform-origin: 50px 148px; animation: sombra 1s ease-in-out; }
+@keyframes piscar { 0%, 93%, 100% { transform: scaleY(0); } 95.5% { transform: scaleY(1); } }
+@keyframes respirar { 50% { transform: translateY(-1.3px); } }
+@keyframes capa { 0%, 100% { transform: rotate(3deg); } 50% { transform: rotate(7deg); } }
+@keyframes levantar { from { transform: rotate(-8deg); } to { transform: rotate(-148deg); } }
+@keyframes abanar { from { transform: rotate(-30deg); } to { transform: rotate(22deg); } }
+@keyframes inclinar { to { transform: rotate(-5deg); } }
+@keyframes pular { 0%, 100% { transform: none; } 15% { transform: scale(1.08, .86); } 42% { transform: translateY(-18px) scale(.95, 1.08); } 60% { transform: translateY(-18px); } 82% { transform: scale(1.06, .9); } }
+@keyframes sombra { 42%, 60% { transform: scaleX(.6); opacity: .06; } }
+@keyframes vE { to { transform: rotate(112deg); } } @keyframes aE { to { transform: rotate(28deg); } }
+@keyframes vD { to { transform: rotate(-112deg); } } @keyframes aD { to { transform: rotate(-28deg); } }
+@media (prefers-reduced-motion: reduce) {
+  .heroi *, .heroi .palpebras { animation: none !important; }
+  .heroi.acena .bracoD { transform: rotate(-148deg) !important; }
+  .heroi.comemora .bracoE { transform: rotate(112deg) !important; } .heroi.comemora .bracoD { transform: rotate(-112deg) !important; }
+}
 .prof .marca-dagua { right: -30%; top: -20%; opacity: .05; }
 
 .reconhece .miolo { padding-block: clamp(80px, 10vw, 140px); }
@@ -265,7 +308,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 @media (max-width: 980px) {
   .menu nav { display: none; }
   .hero .miolo, .problema .topo, .jogos .topo, .prof .miolo, .feito .miolo, .final .miolo, .como .palco { grid-template-columns: 1fr; }
-  .feito .lado-fone { order: 2; }
+  .feito .montador { order: 2; }
   .hero .palco-fone { margin-top: 24px; }
   .cartas { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
   .carta { margin: 0; height: 270px; rotate: 0deg !important; }
@@ -388,16 +431,16 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
         <span class="rotulo">Como funciona</span>
         <h2 class="titulo">O Daily Hero <span class="destaque">conecta</span> esse espaço.</h2>
         <ol class="passos" id="passos">
-          <li class="ativo"><span class="num">1</span><h3>A rotina vira missão</h3><p>A casa vira um jogo: a criança anda com o herói até o armário, a pia, a mesa, e cumpre as missões do dia.</p><img class="mini" src="img/tela-casa.webp" alt="Casa do jogo com o herói e a missão de se arrumar" loading="lazy"></li>
-          <li><span class="num">2</span><h3>Cada passo, em desenho</h3><p>O herói mostra os 3 passos da tarefa e a criança põe na ordem. Dá para fazer sem saber ler.</p><img class="mini" src="img/tela-tarefa.webp" alt="Tarefa com os passos animados e os cartões para pôr em ordem" loading="lazy"></li>
+          <li class="ativo"><span class="num">1</span><h3>A rotina vira missão</h3><p>A casa vira um jogo: a criança anda com o herói até o armário, a pia, a mesa, e cumpre as missões do dia.</p><video class="mini" src="img/video-casa.mp4" poster="img/poster-casa.webp" muted loop playsinline preload="none" aria-label="Vídeo: o herói anda pela casa até o armário, a missão de se arrumar"></video></li>
+          <li><span class="num">2</span><h3>Cada passo, em desenho</h3><p>O herói mostra os 3 passos da tarefa e a criança põe na ordem. Dá para fazer sem saber ler.</p><video class="mini" src="img/video-tarefa.mp4" poster="img/poster-tarefa.webp" muted loop playsinline preload="none" aria-label="Vídeo: o herói mostra os 3 passos e a criança põe os cartões na ordem"></video></li>
           <li><span class="num">3</span><h3>Cada resposta, um dado</h3><p>Acertos, ajudas e tempo viram evolução e independência, sem formulário para a família preencher.</p><img class="mini" src="img/tela-relatorio.webp" alt="Relatório com como se sentiu e missões de casa" loading="lazy"></li>
           <li><span class="num">4</span><h3>O profissional acompanha</h3><p>A terapeuta vê a semana inteira, ajusta a trilha de jogos e baixa o relatório em PDF.</p><img class="mini" src="img/tela-paciente.webp" alt="Relatório do paciente para o profissional, com botão de PDF" loading="lazy"></li>
         </ol>
       </div>
       <div class="lado-fone" aria-hidden="true">
         <div class="fone" id="fone-como"><div class="ilha"></div><div class="tela">
-          <img class="ativa" src="img/tela-casa.webp" alt="">
-          <img src="img/tela-tarefa.webp" alt="">
+          <video class="ativa" src="img/video-casa.mp4" poster="img/poster-casa.webp" muted loop playsinline preload="metadata"></video>
+          <video src="img/video-tarefa.mp4" poster="img/poster-tarefa.webp" muted loop playsinline preload="metadata"></video>
           <img src="img/tela-relatorio.webp" alt="">
           <img src="img/tela-paciente.webp" alt="">
         </div></div>
@@ -445,7 +488,19 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 
   <section class="feito faixa" id="crianca">
     <div class="miolo">
-      <div class="lado-fone" aria-hidden="true"><div class="fone"><div class="ilha"></div><div class="tela"><img src="img/tela-heroi.webp" alt="" loading="lazy"></div></div></div>
+      <div class="montador" id="montador">
+        <p class="montador-titulo">Monte um herói <span>toque nas opções</span></p>
+        <button type="button" class="montador-heroi" aria-label="Seu herói. Toque para ele acenar."></button>
+        <div class="montador-abas" role="tablist" aria-label="O que mudar no herói">
+          <button type="button" role="tab" data-aba="pele" aria-selected="true">Pele</button>
+          <button type="button" role="tab" data-aba="cabelo" aria-selected="false">Cabelo</button>
+          <button type="button" role="tab" data-aba="corCabelo" aria-selected="false">Cor do cabelo</button>
+          <button type="button" role="tab" data-aba="camisa" aria-selected="false">Camiseta</button>
+          <button type="button" role="tab" data-aba="capa" aria-selected="false">Capa</button>
+          <button type="button" role="tab" data-aba="oculos" aria-selected="false">Óculos</button>
+        </div>
+        <div class="montador-opcoes"></div>
+      </div>
       <div>
         <span class="rotulo">Para a criança</span>
         <h2 class="titulo revela">Um herói <span class="destaque">do jeito dela.</span></h2>
@@ -603,12 +658,24 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
     setTimeout(() => { aviso.classList.remove('mostra'); setTimeout(() => { aviso.hidden = true; }, 500); }, 4500);
   });
 
-  const passos = $$('#passos li'), telas = $$('#fone-como .tela img');
+  const passos = $$('#passos li'), telas = $$('#fone-como .tela > img, #fone-como .tela > video');
+  // vídeos só tocam quando aparecem na tela (economiza bateria e dados); com "reduzir movimento", ficam parados
+  if (!calmo && 'IntersectionObserver' in window) {
+    const io = new IntersectionObserver((es) => es.forEach((e) => {
+      const v = e.target.tagName === 'VIDEO' ? e.target : e.target.querySelector('video.ativa');
+      if (!v) return;
+      if (e.isIntersecting) v.play().catch(() => {}); else v.pause();
+    }), { threshold: 0.35 });
+    $$('.passos video.mini').forEach((v) => io.observe(v));
+    io.observe($('#fone-como'));
+  }
   const SELOS = [['<span class="ponto sol"></span><b>12</b> dias seguidos', '<span class="ponto"></span>7 hábitos de hoje'], ['<span class="ponto sol"></span>Par encontrado', '<span class="ponto"></span><b>72%</b> de acertos'], ['<span class="ponto azul-p"></span><b>+10</b> pontos na semana', '<span class="ponto"></span>Memória em evolução'], ['<span class="ponto azul-p"></span>Trilha ajustada', '<span class="ponto"></span><b>3</b> jogos para amanhã']];
   let atual = 0;
   const vaiPara = (i) => { if (i === atual) return;
     passos.forEach((p, k) => p.classList.toggle('ativo', k === i));
     telas.forEach((t, k) => { t.classList.toggle('ativa', k === i); t.classList.toggle('saiu', k < i); });
+    // o vídeo do passo de agora toca do começo; os outros param (com "reduzir movimento", fica a imagem parada)
+    telas.forEach((t, k) => { if (t.tagName !== 'VIDEO') return; if (k === i && !calmo) { t.currentTime = 0; t.play().catch(() => {}); } else t.pause(); });
     $('#selo-a').innerHTML = SELOS[i][0]; $('#selo-b').innerHTML = SELOS[i][1]; atual = i; };
 
   if (!window.gsap || calmo) { passos.forEach((p, i) => p.addEventListener('click', () => vaiPara(i))); return; }
@@ -660,5 +727,6 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 })();
 </script>
 
+<script src="heroi.js" defer></script>
 </body>
 </html>
