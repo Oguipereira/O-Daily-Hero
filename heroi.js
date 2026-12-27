@@ -48,7 +48,7 @@
   const OMBRO_E = [33, 80], OMBRO_D = [67, 80], QUAD_E = [41, 106], QUAD_D = [59, 106];
 
   function perna([x, y], lado, C) {
-    return `<g class="perna"><rect x="${x - 6.5}" y="${y - 5}" width="13" height="${PERNA - 2}" rx="6.5" fill="${K.calca}"/>
+    return `<g class="perna ${lado === 1 ? 'pernaE' : 'pernaD'}" style="transform-origin:${x}px ${y}px"><rect x="${x - 6.5}" y="${y - 5}" width="13" height="${PERNA - 2}" rx="6.5" fill="${K.calca}"/>
       <rect x="${x + (lado === 1 ? 1.5 : -6.5)}" y="${y - 2}" width="5" height="${PERNA - 7}" rx="2.5" fill="${C.calcaSombra}" opacity=".55"/>
       <rect x="${x - 5.5}" y="${y + PERNA - 9}" width="11" height="6" rx="2" fill="${K.branco}"/>
       <rect x="${x - 9}" y="${y + PERNA - 5}" width="18" height="11" rx="5.5" fill="${K.sapato}"/>
@@ -182,6 +182,9 @@
         </g>
       </g></svg>`;
   }
+
+  // para a casa que anda com a rolagem (rolagem.js)
+  window.HeroiDailyHero = { desenhar: heroi };
 
   // ------------------------------------------------------------------ montador
   const raiz = document.getElementById('montador');
