@@ -135,7 +135,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .passos li p { grid-column: 2; margin: 0; font-size: 15px; color: #B1B4CE; max-width: 30em; transition: color .5s; }
 .passos li.ativo { border-color: var(--azul); }
 .passos li.ativo .num { color: var(--azul); } .passos li.ativo h3 { color: var(--tinta); } .passos li.ativo p { color: var(--cinza); }
-.passos li .mini, .passos li .rola { display: none; }
+.passos li .mini { display: none; }
 .como .lado-fone { position: sticky; top: calc(50vh - 330px); display: grid; place-items: center; }
 .como .fone { transition: transform .8s var(--ease); }
 .como .fone .tela img, .como .fone .tela video { opacity: 0; transform: scale(1.08); }
@@ -200,16 +200,6 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .heroi .capa, .heroi .rabo, .heroi .braco, .heroi .antebraco, .heroi .pula, .heroi .cabeca { transform-box: view-box; }
 .heroi .capa { animation: capa 3.2s ease-in-out infinite; }
 .heroi.mini * { animation: none !important; }
-.heroi .perna { transform-box: view-box; }
-.heroi.anda .pernaE { animation: passo .26s ease-in-out infinite alternate; }
-.heroi.anda .pernaD { animation: passo .26s ease-in-out infinite alternate-reverse; }
-.heroi.anda .bracoE { animation: balancaE .26s ease-in-out infinite alternate; }
-.heroi.anda .bracoD { animation: balancaD .26s ease-in-out infinite alternate; }
-.heroi.anda .pula { animation: quica .13s ease-in-out infinite alternate; }
-@keyframes passo { from { transform: rotate(-26deg); } to { transform: rotate(26deg); } }
-@keyframes balancaE { from { transform: rotate(30deg); } to { transform: rotate(-24deg); } }
-@keyframes balancaD { from { transform: rotate(24deg); } to { transform: rotate(-30deg); } }
-@keyframes quica { from { transform: translateY(0); } to { transform: translateY(-3px); } }
 .heroi.acena .bracoD { animation: levantar .35s cubic-bezier(.3,1.6,.5,1) forwards; }
 .heroi.acena .bracoD .antebraco { animation: abanar .44s ease-in-out .35s infinite alternate; }
 .heroi.acena .cabeca { animation: inclinar .4s ease-out forwards; }
@@ -329,37 +319,6 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
   .como .lado-fone { display: none; }
   .passos li .num { color: var(--azul); } .passos li h3 { color: var(--tinta); } .passos li p { color: var(--cinza); }
   .passos li .mini { display: block; grid-column: 1 / -1; width: min(260px, 70vw); margin: 18px auto 0; border-radius: 30px; box-shadow: 0 0 0 8px #0E0C2B, 0 30px 60px -20px rgba(10,8,60,.4); }
-  /* no celular, os passos 1 e 2 são guiados pela rolagem (rolagem.js) em vez do vídeo */
-  .passos li video.mini { display: none; }
-  .passos li .rola { display: block; grid-column: 1 / -1; position: relative; height: 230vh; margin-top: 18px; }
-  .rola-palco { position: sticky; top: 11vh; display: grid; grid-template-columns: 1fr; gap: 12px; justify-items: center; }
-  .rola-etiqueta { justify-self: start; font: 600 13px var(--texto); letter-spacing: .02em; color: var(--azul); background: #EEF0FF; padding: 6px 12px; border-radius: 99px; }
-  .rola-feito { font: 700 15px var(--texto); color: #2E7D0B; background: #D7FFB8; padding: 10px 16px; border-radius: 16px; opacity: 0; transform: translateY(8px); transition: opacity .35s var(--ease), transform .35s var(--ease); }
-  .rola-feito.mostra { opacity: 1; transform: none; }
-  .casa-janela { position: relative; width: 100%; aspect-ratio: 4 / 5; overflow: hidden; border-radius: 32px; background: linear-gradient(#BFE6FF, #EAF7FF 70%); box-shadow: 0 28px 60px -30px rgba(20,18,58,.4); }
-  .casa-mundo { position: absolute; left: 0; top: 0; will-change: transform; }
-  .casa-mundo img { width: 100%; height: auto; display: block; }
-  .casa-heroi { position: absolute; }
-  .casa-heroi svg { width: 100%; height: 100%; overflow: visible; }
-  .casa-balao { position: absolute; width: 46px; height: 46px; margin: -58px 0 0 -23px; display: grid; place-items: center; background: #fff; border: 3px solid #FFC800; border-radius: 14px; box-shadow: 0 8px 16px -8px rgba(20,18,58,.4); }
-  .casa-balao::after { content: ""; position: absolute; bottom: -10px; left: 50%; margin-left: -7px; border: 7px solid transparent; border-top-color: #FFC800; }
-  .casa-balao svg { width: 32px; height: 32px; } .casa-balao .ok { display: none; font: 800 24px var(--texto); color: #2E7D0B; }
-  .casa-balao.cumprida { border-color: #58CC02; background: #D7FFB8; } .casa-balao.cumprida::after { border-top-color: #58CC02; }
-  .casa-balao.cumprida svg { display: none; } .casa-balao.cumprida .ok { display: block; }
-  .passos-cena { position: relative; width: 100%; aspect-ratio: 644 / 450; border-radius: 28px; overflow: hidden; background: #F1EEFF; box-shadow: 0 28px 60px -30px rgba(20,18,58,.4); transition: transform .5s var(--ease); }
-  .passos-cena img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .45s var(--ease); }
-  .passos-cena img.ativo { opacity: 1; }
-  .passos li .passos-legenda { grid-column: 1; margin: 0; font: 700 20px/1.2 var(--display); letter-spacing: -0.02em; color: var(--tinta); transition: opacity .3s; }
-  .passos-ordem { width: 100%; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; max-height: 0; opacity: 0; overflow: hidden; transition: max-height .5s var(--ease), opacity .4s var(--ease); }
-  .rola-passos.ordenando .passos-ordem { max-height: 200px; opacity: 1; }
-  .rola-passos.ordenando .passos-cena { transform: scale(.9); }
-  .passos li .rola-passos.ordenando .passos-legenda { opacity: 0; height: 0; }
-  .vaga { position: relative; aspect-ratio: 644 / 520; border: 2px dashed #C9CDE8; border-radius: 16px; background: #F7F8FF; display: grid; place-items: center; overflow: hidden; }
-  .vaga b { font: 700 18px var(--display); color: #8A88A6; }
-  .vaga img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transform: translateY(-40px) scale(.9); transition: opacity .35s var(--ease), transform .45s cubic-bezier(.3,1.5,.5,1); }
-  .vaga.cheia { border: 2px solid #58CC02; background: #D7FFB8; }
-  .vaga.cheia img { opacity: 1; transform: none; }
-  .vaga.cheia::after { content: "✓"; position: absolute; top: 4px; right: 6px; width: 20px; height: 20px; border-radius: 50%; background: #58CC02; color: #1F4A00; font: 800 12px/20px var(--texto); text-align: center; }
   .calc { grid-template-columns: 1fr; } .calc .resultado { text-align: left; }
   .numeros, .metricas { grid-template-columns: 1fr; gap: 28px; }
   .logos { grid-template-columns: 1fr; }
@@ -472,22 +431,8 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
         <span class="rotulo">Como funciona</span>
         <h2 class="titulo">O Daily Hero <span class="destaque">conecta</span> esse espaço.</h2>
         <ol class="passos" id="passos">
-          <li class="ativo"><span class="num">1</span><h3>A rotina vira missão</h3><p>A casa vira um jogo: a criança anda com o herói até o armário, a pia, a mesa, e cumpre as missões do dia.</p><video class="mini" src="img/video-casa.mp4" poster="img/poster-casa.webp" muted loop playsinline preload="none" aria-label="Vídeo: o herói anda pela casa até o armário, a missão de se arrumar"></video><div class="rola rola-casa" aria-hidden="true">
-            <div class="rola-palco">
-              <span class="rola-etiqueta">Missão 1 de 7 · Se arrumar</span>
-              <div class="casa-janela"><div class="casa-mundo"><img src="img/maquete-casa.webp" alt="" loading="lazy" width="1151" height="686"><div class="casa-balao"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M13 6 L6 11 L9 18 L12 16 L12 34 L28 34 L28 16 L31 18 L34 11 L27 6 Q20 11 13 6 Z" fill="#58CC02"/><path d="M20 17 l1.8 3.6 4 .5 -2.9 2.8 .7 4 -3.6-1.9 -3.6 1.9 .7-4 -2.9-2.8 4-.5 z" fill="#FFC800"/></svg><span class="ok">✓</span></div><div class="casa-heroi"></div></div></div>
-              <span class="rola-feito">✓ Chegou no armário: missão cumprida!</span>
-            </div>
-          </div></li>
-          <li><span class="num">2</span><h3>Cada passo, em desenho</h3><p>O herói mostra os 3 passos da tarefa e a criança põe na ordem. Dá para fazer sem saber ler.</p><video class="mini" src="img/video-tarefa.mp4" poster="img/poster-tarefa.webp" muted loop playsinline preload="none" aria-label="Vídeo: o herói mostra os 3 passos e a criança põe os cartões na ordem"></video><div class="rola rola-passos" aria-hidden="true">
-            <div class="rola-palco">
-              <span class="rola-etiqueta">Assista ao herói</span>
-              <div class="passos-cena"><img class="ativo" src="img/passo-1.webp" alt="" loading="lazy"><img src="img/passo-2.webp" alt="" loading="lazy"><img src="img/passo-3.webp" alt="" loading="lazy"></div>
-              <p class="passos-legenda">1. Pegar a roupa</p>
-              <div class="passos-ordem"><div class="vaga"><b>1</b><img src="img/passo-1.webp" alt=""></div><div class="vaga"><b>2</b><img src="img/passo-2.webp" alt=""></div><div class="vaga"><b>3</b><img src="img/passo-3.webp" alt=""></div></div>
-              <span class="rola-feito">Muito bem! Os 3 passos na ordem.</span>
-            </div>
-          </div></li>
+          <li class="ativo"><span class="num">1</span><h3>A rotina vira missão</h3><p>A casa vira um jogo: a criança anda com o herói até o armário, a pia, a mesa, e cumpre as missões do dia.</p><video class="mini" src="img/video-casa.mp4" poster="img/poster-casa.webp" muted loop playsinline preload="none" aria-label="Vídeo: o herói anda pela casa até o armário, a missão de se arrumar"></video></li>
+          <li><span class="num">2</span><h3>Cada passo, em desenho</h3><p>O herói mostra os 3 passos da tarefa e a criança põe na ordem. Dá para fazer sem saber ler.</p><video class="mini" src="img/video-tarefa.mp4" poster="img/poster-tarefa.webp" muted loop playsinline preload="none" aria-label="Vídeo: o herói mostra os 3 passos e a criança põe os cartões na ordem"></video></li>
           <li><span class="num">3</span><h3>Cada resposta, um dado</h3><p>Acertos, ajudas e tempo viram evolução e independência, sem formulário para a família preencher.</p><img class="mini" src="img/tela-relatorio.webp" alt="Relatório com como se sentiu e missões de casa" loading="lazy"></li>
           <li><span class="num">4</span><h3>O profissional acompanha</h3><p>A terapeuta vê a semana inteira, ajusta a trilha de jogos e baixa o relatório em PDF.</p><img class="mini" src="img/tela-paciente.webp" alt="Relatório do paciente para o profissional, com botão de PDF" loading="lazy"></li>
         </ol>
@@ -783,6 +728,5 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 </script>
 
 <script src="heroi.js" defer></script>
-<script src="rolagem.js" defer></script>
 </body>
 </html>
