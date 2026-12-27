@@ -174,6 +174,11 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .prof .lgpd { display: inline-flex; align-items: center; gap: 10px; margin-top: 22px; padding: 12px 18px; border-radius: 12px; background: var(--tinta-2); font-size: 14px; }
 .prof .lgpd svg { width: 16px; height: 16px; flex: none; }
 .prof .lado-fone { display: grid; place-items: center; }
+.feito .miolo { display: grid; grid-template-columns: .9fr 1.1fr; gap: 56px; align-items: center; padding-block: clamp(80px, 10vw, 150px); }
+.feito h2 { font-size: clamp(42px, 5.4vw, 80px); margin-top: 18px; }
+.feito .recursos li { border-top-color: var(--linha); }
+.feito .recursos p { color: var(--cinza); }
+.feito .lado-fone { display: grid; place-items: center; }
 .prof .marca-dagua { right: -30%; top: -20%; opacity: .05; }
 
 .reconhece .miolo { padding-block: clamp(80px, 10vw, 140px); }
@@ -259,7 +264,8 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 
 @media (max-width: 980px) {
   .menu nav { display: none; }
-  .hero .miolo, .problema .topo, .jogos .topo, .prof .miolo, .final .miolo, .como .palco { grid-template-columns: 1fr; }
+  .hero .miolo, .problema .topo, .jogos .topo, .prof .miolo, .feito .miolo, .final .miolo, .como .palco { grid-template-columns: 1fr; }
+  .feito .lado-fone { order: 2; }
   .hero .palco-fone { margin-top: 24px; }
   .cartas { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
   .carta { margin: 0; height: 270px; rotate: 0deg !important; }
@@ -327,7 +333,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
       <div>
         <span class="chip revela"><b>BETA</b>Gratuito para famílias e profissionais</span>
         <h1 class="titulo"><span class="linha revela">A terapia dura</span><span class="linha revela">40 minutos.</span><span class="linha revela"><span class="destaque">O cuidado, a semana inteira.</span></span></h1>
-        <p class="corpo revela">Jogos curtos com estímulos planejados para a rotina da criança. Cada resposta vira um dado que o profissional acompanha para ajustar o tratamento.</p>
+        <p class="corpo revela">A rotina de casa vira um jogo, com um herói que a criança monta do jeito dela. Cada resposta vira um dado que o profissional acompanha para ajustar o tratamento.</p>
         <div class="acoes revela">
           <a class="botao branco" href="#beta">Quero participar do beta <span class="seta" aria-hidden="true">→</span></a>
           <a class="botao contorno-claro" href="#como">Ver como funciona</a>
@@ -382,21 +388,21 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
         <span class="rotulo">Como funciona</span>
         <h2 class="titulo">O Daily Hero <span class="destaque">conecta</span> esse espaço.</h2>
         <ol class="passos" id="passos">
-          <li class="ativo"><span class="num">1</span><h3>A rotina vira missão</h3><p>Os hábitos da casa viram as tarefas do dia, com começo, meio e fim.</p><img class="mini" src="img/tela-inicio.webp" alt="Tela inicial do app com a atividade do dia" loading="lazy"></li>
-          <li><span class="num">2</span><h3>Cada jogo, um estímulo</h3><p>Jogos curtos e planejados para memória, coordenação, linguagem e emoções.</p><img class="mini" src="img/tela-jogo.webp" alt="Jogo da memória em pixel art" loading="lazy"></li>
-          <li><span class="num">3</span><h3>Cada resposta, um dado</h3><p>Acertos, tentativas e tempo viram evolução, sem formulário para a família preencher.</p><img class="mini" src="img/tela-relatorio.webp" alt="Relatório com gráfico de evolução" loading="lazy"></li>
-          <li><span class="num">4</span><h3>O profissional acompanha</h3><p>A terapeuta vê a semana inteira e ajusta a trilha de estímulos.</p><img class="mini" src="img/tela-paciente.webp" alt="Painel do paciente para o profissional" loading="lazy"></li>
+          <li class="ativo"><span class="num">1</span><h3>A rotina vira missão</h3><p>A casa vira um jogo: a criança anda com o herói até o armário, a pia, a mesa, e cumpre as missões do dia.</p><img class="mini" src="img/tela-casa.webp" alt="Casa do jogo com o herói e a missão de se arrumar" loading="lazy"></li>
+          <li><span class="num">2</span><h3>Cada passo, em desenho</h3><p>O herói mostra os 3 passos da tarefa e a criança põe na ordem. Dá para fazer sem saber ler.</p><img class="mini" src="img/tela-tarefa.webp" alt="Tarefa com os passos animados e os cartões para pôr em ordem" loading="lazy"></li>
+          <li><span class="num">3</span><h3>Cada resposta, um dado</h3><p>Acertos, ajudas e tempo viram evolução e independência, sem formulário para a família preencher.</p><img class="mini" src="img/tela-relatorio.webp" alt="Relatório com como se sentiu e missões de casa" loading="lazy"></li>
+          <li><span class="num">4</span><h3>O profissional acompanha</h3><p>A terapeuta vê a semana inteira, ajusta a trilha de jogos e baixa o relatório em PDF.</p><img class="mini" src="img/tela-paciente.webp" alt="Relatório do paciente para o profissional, com botão de PDF" loading="lazy"></li>
         </ol>
       </div>
       <div class="lado-fone" aria-hidden="true">
         <div class="fone" id="fone-como"><div class="ilha"></div><div class="tela">
-          <img class="ativa" src="img/tela-inicio.webp" alt="">
-          <img src="img/tela-jogo.webp" alt="">
+          <img class="ativa" src="img/tela-casa.webp" alt="">
+          <img src="img/tela-tarefa.webp" alt="">
           <img src="img/tela-relatorio.webp" alt="">
           <img src="img/tela-paciente.webp" alt="">
         </div></div>
         <span class="selo a" id="selo-a"><span class="ponto sol"></span><b>12</b> dias seguidos</span>
-        <span class="selo b" id="selo-b"><span class="ponto"></span>7 hábitos de hoje</span>
+        <span class="selo b" id="selo-b"><span class="ponto"></span>7 missões de hoje</span>
       </div>
     </div>
   </section>
@@ -437,6 +443,21 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
     </div>
   </section>
 
+  <section class="feito faixa" id="crianca">
+    <div class="miolo">
+      <div class="lado-fone" aria-hidden="true"><div class="fone"><div class="ilha"></div><div class="tela"><img src="img/tela-heroi.webp" alt="" loading="lazy"></div></div></div>
+      <div>
+        <span class="rotulo">Para a criança</span>
+        <h2 class="titulo revela">Um herói <span class="destaque">do jeito dela.</span></h2>
+        <ul class="recursos">
+          <li class="revela"><h3>Ela monta o próprio herói</h3><p>Pele, cabelo, roupa, capa e óculos. O mesmo herói faz as missões, comemora e mostra cada passo das tarefas.</p></li>
+          <li class="revela"><h3>Português, inglês e espanhol</h3><p>Textos e narração no idioma da família, escolhido nas bandeiras.</p></li>
+          <li class="revela"><h3>Calmo para os sentidos</h3><p>Sem sons bruscos nem mensagens de erro assustadoras, com botão de pausa para respirar e respeito ao "reduzir movimento" do celular.</p></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
   <section class="prof escura faixa" id="profissionais">
     <div class="marca-dagua" data-gira aria-hidden="true"><svg fill="currentColor"><use href="#anel"/></svg></div>
     <div class="miolo">
@@ -444,9 +465,10 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
         <span class="rotulo">Para profissionais</span>
         <h2 class="titulo revela">O que acontece em casa chega <span class="destaque">organizado até você.</span></h2>
         <ul class="recursos">
-          <li class="revela"><h3>Evolução por área</h3><p>Acertos de primeira, tentativas e tempo em cada módulo de estímulo.</p></li>
-          <li class="revela"><h3>Trilha ajustável</h3><p>Você escolhe os jogos e o nível de cada criança. A família só aperta PLAY.</p></li>
-          <li class="revela"><h3>Dia após dia</h3><p>Observações da família e as suas, organizadas por data.</p></li>
+          <li class="revela"><h3>Evolução e independência</h3><p>Acertos de primeira por área e quanto a criança já faz sem nenhuma ajuda, semana a semana.</p></li>
+          <li class="revela"><h3>Missões que mais travam</h3><p>As tarefas de casa da que mais precisa de apoio para a mais fácil, com ajudas e tempo.</p></li>
+          <li class="revela"><h3>Como se sentiu × desempenho</h3><p>O que a criança disse no fim da lição, lado a lado com o dia dela. Uma pista para a sessão.</p></li>
+          <li class="revela"><h3>Trilha ajustável e PDF</h3><p>Você escolhe os jogos e o nível. A família só aperta PLAY, e o relatório chega em PDF.</p></li>
         </ul>
         <a class="botao branco" href="#beta">Sou profissional, quero testar <span class="seta" aria-hidden="true">→</span></a><br>
         <span class="lgpd"><svg viewBox="0 0 16 16" fill="none" stroke="#C8E88A" stroke-width="1.6" aria-hidden="true"><rect x="3" y="7" width="10" height="7" rx="2"/><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2"/></svg>LGPD · o profissional só vê os dados com aprovação da família</span>
@@ -497,6 +519,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
         <details open><summary>O Daily Hero substitui a terapia?</summary><p>Não. Ele conecta a rotina de casa ao trabalho do profissional, que continua no centro do tratamento.</p></details>
         <details><summary>Para qual idade é?</summary><p>Para crianças de 4 a 10 anos, incluindo autismo leve, moderado e não verbal.</p></details>
         <details><summary>Os dados da criança estão seguros?</summary><p>Sim. Seguimos a LGPD, os dados ficam protegidos e o profissional só tem acesso com a aprovação da família.</p></details>
+        <details><summary>Funciona em outros idiomas?</summary><p>Sim. O modo da criança já fala português, inglês e espanhol, com narração no idioma escolhido. Os jogos e a área dos adultos ganham tradução nas próximas versões.</p></details>
         <details><summary>Quanto custa?</summary><p>Durante o beta, é gratuito para famílias e profissionais.</p></details>
         <details><summary>Como participo do beta?</summary><p>Preencha o formulário logo abaixo. Entramos em contato pelo e-mail ou WhatsApp quando as vagas abrirem.</p></details>
       </div>
