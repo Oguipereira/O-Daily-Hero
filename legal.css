@@ -1,0 +1,38 @@
+/* Páginas legais do Daily Hero: mesmas cores e fontes do site */
+:root {
+  --branco: #FFFFFF; --nevoa: #F2F4FF; --tinta: #14123A; --azul: #3B47E0; --cinza: #57557A; --linha: #E1E4F4;
+  --display: "Bricolage Grotesque", "Arial Black", system-ui, sans-serif;
+  --texto: "Geist", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--branco); color: var(--tinta); font-family: var(--texto); font-size: 18px; line-height: 1.65; -webkit-font-smoothing: antialiased; }
+a { color: var(--azul); }
+:focus-visible { outline: 3px solid #FFD24A; outline-offset: 3px; border-radius: 6px; }
+.miolo { max-width: 780px; margin: 0 auto; padding: 0 20px; }
+.topo { border-bottom: 1px solid var(--linha); padding: 18px 0; }
+.topo .miolo { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.marca { display: inline-flex; align-items: center; gap: 10px; font-family: var(--display); font-weight: 800; font-size: 22px; color: var(--tinta); text-decoration: none; }
+.marca svg { width: 34px; height: 34px; }
+.voltar { font-size: 16px; font-weight: 600; text-decoration: none; min-height: 44px; display: inline-flex; align-items: center; }
+main.miolo { padding-top: 48px; padding-bottom: 64px; }
+.rotulo { margin: 0; font-weight: 600; font-size: 13px; letter-spacing: .16em; text-transform: uppercase; color: var(--azul); }
+h1 { margin: 8px 0 6px; font-family: var(--display); font-weight: 800; font-size: clamp(34px, 6vw, 48px); line-height: 1.1; }
+.atualizado { margin: 0 0 28px; color: var(--cinza); font-size: 16px; }
+h2 { margin: 40px 0 10px; font-family: var(--display); font-weight: 700; font-size: 24px; line-height: 1.25; scroll-margin-top: 16px; }
+h3 { margin: 22px 0 6px; font-size: 18px; }
+p, li { color: var(--tinta); }
+ul { padding-left: 22px; }
+li { margin-bottom: 6px; }
+.resumo { background: var(--nevoa); border-radius: 18px; padding: 20px 24px; margin: 0 0 28px; }
+.resumo h2 { margin-top: 0; font-size: 20px; }
+.resumo ul { margin: 0; }
+.indice { border-left: 3px solid var(--linha); padding-left: 16px; margin: 0 0 12px; font-size: 16px; }
+.indice ol { margin: 0; padding-left: 20px; }
+.indice a { text-decoration: none; }
+.passos { counter-reset: passo; list-style: none; padding: 0; }
+.passos li { counter-increment: passo; position: relative; padding-left: 44px; margin-bottom: 14px; }
+.passos li::before { content: counter(passo); position: absolute; left: 0; top: 0; width: 30px; height: 30px; border-radius: 50%; background: var(--azul); color: #fff; font-weight: 700; font-size: 15px; display: flex; align-items: center; justify-content: center; }
+.nota { color: var(--cinza); font-size: 16px; }
+.rodape { border-top: 1px solid var(--linha); padding: 24px 0 40px; font-size: 15px; color: var(--cinza); }
+.rodape .miolo { display: flex; flex-wrap: wrap; gap: 8px 22px; }
+.rodape a { color: var(--cinza); min-height: 32px; display: inline-flex; align-items: center; }
